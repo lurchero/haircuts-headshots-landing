@@ -1,27 +1,19 @@
-import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
-import { Process } from "@/components/sections/Process";
-import { Services } from "@/components/sections/Services";
-import { Space } from "@/components/sections/Space";
+import { SplitStatement } from "@/components/sections/SplitStatement";
+import { WorkPreview } from "@/components/sections/WorkPreview";
+import { PosterTease } from "@/components/sections/PosterTease";
+import { TalentPreview } from "@/components/sections/TalentPreview";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { Pricing } from "@/components/sections/Pricing";
-import { FAQ } from "@/components/sections/FAQ";
-import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Process />
-        <Services />
-        <Space />
-        <Testimonials />
-        <Pricing />
-        <FAQ />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+      <SplitStatement />
+      <WorkPreview />
+      <PosterTease />
+      <TalentPreview />
+      <Testimonials />
+    </main>
   );
 }

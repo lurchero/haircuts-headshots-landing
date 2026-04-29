@@ -65,3 +65,183 @@
 
 **Files Created:** 17
 **Status:** COMPLETE
+
+---
+
+### 2026-04-28 — Stage 1: Foundation (Site Redesign)
+
+Site redesign begins. New aesthetic system (Playfair Display + Barlow Condensed; bg/surface/bone/gold/muted palette) replaces the original Inter + neutral landing-page foundation. App Router architecture preserved.
+
+**Modified:**
+- tailwind.config.ts — palette tokens (bg, surface, bone, gold, muted) and font families (display, body) added; existing primary/accent/sans kept for compatibility
+- src/app/globals.css — palette CSS vars, .grain-overlay (inline SVG noise, opacity 0.04, no binary asset), .img-placeholder utility, body bg/color
+- src/app/layout.tsx — Inter swapped for Playfair Display + Barlow Condensed via next/font/google; Nav + Footer mounted at root so every route renders them
+- src/app/page.tsx — STUBBED to placeholder pending Stage 2 home rewrite
+- src/components/ui/Button.tsx — added "gold" and "outline" variants; fixed pre-existing inline style={} violation on motion.div
+- src/components/sections/Footer.tsx — rewritten in place: 3-column (brand+tagline | nav links | hours+book CTA); QR + social icons removed per scope decision
+
+**Renamed + Rewritten:**
+- src/components/sections/Header.tsx → src/components/sections/Nav.tsx — sticky on scroll; H&H Playfair logo; routes Home/Portraits/The Poster/Talent/Cuts; gold Book CTA; mobile full-screen overlay; active route highlight via usePathname
+
+**Created:**
+- MISSING_ASSETS.md — tracking file for every styled placeholder div that subsequent stages introduce
+
+**Deleted:**
+- src/components/sections/FAQ.tsx
+- src/components/sections/Pricing.tsx
+- src/components/sections/Services.tsx
+- src/components/sections/Space.tsx
+
+**Untouched (per plan):**
+- Hero.tsx, Process.tsx, Testimonials.tsx — Stage 2/3 will rewrite
+- Container.tsx, Card.tsx, Badge.tsx — usable as-is
+- next.config.mjs, tsconfig.json, postcss.config.mjs, package.json — no dep changes (fonts via next/font/google, no new packages)
+- public/images/hh/Haircuts and headshots/ raw archive
+- All repo-root .md docs (APPROVAL.md, CONTENT_BRIEF.md, DESIGN_PLAN.md, DESIGN_SYSTEM.md, FRONTEND_GUIDELINES.md, LESSONS.md, TECH_STACK.md)
+
+**Status:** Stage 1 COMPLETE. Stage 2 (Home page) pending approval.
+
+---
+
+### 2026-04-28 — Stage 2: Home Page
+
+Home page composed from six sections. New aesthetic system fully expressed.
+
+**Created:**
+- src/components/sections/SplitStatement.tsx — large Playfair quote mark (gold), "We don't just cut hair." headline, three-line body
+- src/components/sections/WorkPreview.tsx — horizontal snap-scroll, 6 portrait .img-placeholder slots, hover gold ring, "From the studio →" link
+- src/components/sections/PosterTease.tsx — full-width surface panel, "One Wall. Every Cut." headline, gold-outlined CTA to /the-poster
+- src/components/sections/TalentPreview.tsx — 3-card grid (Deshann combined role, Javon, Ernest), portrait placeholders, name underline-on-hover
+
+**Modified:**
+- src/components/sections/Hero.tsx — full rewrite: full-viewport, grain overlay, 50/50 split, Playfair "The Cut. The Shot. The Culture.", gold Book CTA + outline See-the-Work CTA, hero.jpg right panel
+- src/components/sections/Testimonials.tsx — full rewrite: dark theme, italic Playfair quotes, no name line per Stage 2 decision, existing quote strings preserved verbatim
+- src/app/page.tsx — composed Hero + SplitStatement + WorkPreview + PosterTease + TalentPreview + Testimonials
+
+**Updated:**
+- MISSING_ASSETS.md — appended Stage 2 placeholder inventory (6 work portraits, 3 talent portraits)
+
+**Status:** Stage 2 COMPLETE. Stage 3 (/portraits) pending approval.
+---
+
+### 2026-04-28 — Stage 3: /portraits
+
+`/portraits` route shipped. Five sections.
+
+**Created:**
+- src/app/portraits/page.tsx — route, composes 5 sections
+- src/components/sections/PortraitsHero.tsx — full-width dark hero, no image, Playfair "Portraits Built for People Who Move."
+- src/components/sections/PortraitTypes.tsx — 3-card horizontal grid (Professional / Creative / Executive), per-card outline Book CTA
+- src/components/sections/PortraitGallery.tsx — asymmetric 12-col CSS grid, 9 .img-placeholder slots with varied aspect ratios (4:3, 1:1, 16:9, 3:4), no captions, !min-h-0 override on slots so aspect ratios drive sizing on mobile
+- src/components/sections/BookingPanel.tsx — shared component, prop-driven headline + ctaLabel, gold Book CTA (will be reused on /cuts in Stage 6)
+
+**Renamed + Rewritten:**
+- src/components/sections/Process.tsx → src/components/sections/PortraitsProcess.tsx — 3-step horizontal layout, real /images/hh/process-{1,2,3}.jpg images via next/image, gold Playfair italic step numbers (01/02/03), Barlow body
+
+**Updated:**
+- MISSING_ASSETS.md — appended Stage 3 placeholder inventory (3 type cards + 9 gallery slots = 12 new placeholders)
+
+**Status:** Stage 3 COMPLETE. Stage 4 (/the-poster) pending approval.
+---
+
+### 2026-04-28 — Stage 4: /the-poster
+
+`/the-poster` route shipped. Six sections.
+
+**Created:**
+- src/app/the-poster/page.tsx — route, composes 6 sections
+- src/components/sections/PosterHero.tsx — broadsheet hero, 3% bone-tint overlay on dark bg, "THE MODERN<br/>BARBER POSTER" two-line stack, gold 1px divider rule below subheadline
+- src/components/sections/PosterWhatItIs.tsx — two-column editorial: paragraph copy + tall poster-mockup placeholder (aspect 2:3)
+- src/components/sections/PosterCollection.tsx — "The Collection" headline, 12-cell vintage poster grid (md:grid-cols-4), gap-px with bg-bone/30 to render warm 1px gutters between cells, sepia-[0.4] applied per cell, italic caption "Updated with every new session."
+- src/components/sections/PosterHowTo.tsx — 3 steps, gold Playfair italic step numbers, Playfair bold step text, no images
+- src/components/sections/PosterOrder.tsx — "Get the Poster" headline + 2 option cards (Digital Print File / Printed & Shipped), each with gold "Option A/B" label, Playfair title, "Pricing TBD" pill, gold mailto Order CTA, italic "limited run" note beneath
+- src/components/sections/PosterHeritage.tsx — narrow centered column (max-w-3xl), text-left italic Playfair heritage paragraph, dark bg
+
+**Updated:**
+- MISSING_ASSETS.md — appended Stage 4 placeholder inventory (1 poster mockup + 12 collection slots = 13 new placeholders)
+
+**Status:** Stage 4 COMPLETE. Stage 5 (/talent) pending approval.
+---
+
+### 2026-04-29 — Stage 5: /talent
+
+`/talent` route shipped. Five sections including the standalone TC tribute.
+
+**Created:**
+- src/app/talent/page.tsx — route with `photographers` and `barbers` data arrays (typed as Person[]), composes 5 sections
+- src/components/sections/TalentHero.tsx — split layout, "The People Behind the Work." (Playfair, large) + studio/group placeholder (aspect 4:5)
+- src/components/sections/TalentSection.tsx — reusable component for both Photographers and Barbers; props: { header, people }; per-card layout: image-or-placeholder (aspect 3:4), name (uppercase Playfair), role (gold tracking-widest), bio (Barlow); exports Person interface so page.tsx can type its data arrays
+- src/components/sections/TalentTC.tsx — standalone tribute section: 2px gold top border, min-h-[60vh] flex-centered, TC portrait placeholder (max-w-[300px], grain-overlay), "TC" name (Playfair, 72px desktop / 60px mobile), dedication copy verbatim (Barlow Condensed, 18px, max-w-[480px], centered, bone); 1px gold rule at bottom; no date line per Stage 5 decision
+- src/components/sections/TalentCollaborate.tsx — centered "Want to work with us?" + gold "Get in Touch" CTA → mailto:hello@haircutsandheadshots.com?subject=Collaboration
+
+**Updated:**
+- MISSING_ASSETS.md — appended Stage 5 placeholder inventory (1 studio + 2 photographer + 2 barber + 1 TC = 6 placeholders, 3 of which reuse Stage 2 home-preview filenames so a single fill cascades)
+
+**Status:** Stage 5 COMPLETE. Stage 6 (/cuts) pending approval.
+---
+
+### 2026-04-29 — Stage 6: /cuts
+
+`/cuts` route shipped. Four sections. All five redesigned pages now live.
+
+**Created:**
+- src/app/cuts/page.tsx — route, composes CutsHero, CutGallery, CutStyleTags, BookingPanel(headline="Ready for your cut?", ctaLabel="Book Now")
+- src/components/sections/CutsHero.tsx — full-bleed hero (h-[80vh]) with .img-placeholder background, gradient bottom overlay (from-bg via-bg/40 to-transparent), Barlow Condensed uppercase semibold headline "The Work Speaks." anchored bottom within Container
+- src/components/sections/CutGallery.tsx — two masonry blocks, "LURCHERO" gold tracking-widest header + 6 slots, "ERNEST" header + 6 slots, CSS columns (columns-2 md:columns-3) for true masonry, mixed aspect ratios per slot (3:4, 1:1, 4:5), break-inside-avoid on each slot, .img-placeholder for all 12
+- src/components/sections/CutStyleTags.tsx — 5 gold-outlined pills (Fade / Lineup / Textured / Classic / Bald), non-functional spans, // TODO: wire filter comment in source
+
+**Reused (no file action):**
+- src/components/sections/BookingPanel.tsx — same shared component now mounted on both /portraits and /cuts with different prop values
+
+**Updated:**
+- MISSING_ASSETS.md — appended Stage 6 placeholder inventory (1 cuts hero + 12 gallery slots = 13 new placeholders)
+
+**Status:** Stage 6 COMPLETE. Stage 7 (Next.js security upgrade) executing next.
+---
+
+### 2026-04-29 — Stage 7: Next.js Security Upgrade
+
+Targeted dependency upgrade to clear the critical Stage 1 advisory (next@14.2.5 → 14.2.35) plus non-breaking transitive fixes.
+
+**Modified:**
+- package.json — next bumped to ^14 (resolved to 14.2.35), eslint-config-next bumped to ^14 (resolved to 14.2.35)
+- package-lock.json — regenerated by npm; 8 packages added, 5 removed, 19 changed
+- transitive deps via `npm audit fix` (non-breaking only) — minimatch and picomatch ReDoS fixes pulled in
+
+**Vulnerability count timeline:**
+- Stage 1 baseline: 12 vulnerabilities (3 moderate, 8 high, 1 critical — Next.js advisory 2025-12-11)
+- After `npm install next@^14 eslint-config-next@^14`: 10 vulnerabilities (3 moderate, 7 high) — critical cleared
+- After `npm audit fix`: 5 vulnerabilities (1 moderate, 4 high) — minimatch + picomatch resolved
+
+**Remaining 5 vulnerabilities:**
+All require upgrading to next@16, which is a major version migration with breaking changes (App Router behavior shifts, Image API changes, runtime updates). Out of scope for a security patch stage. Affected advisories:
+- GHSA-9g9p-9gw9-jx7f — next/image remotePatterns DoS (only relevant for self-hosted; we're on Netlify)
+- GHSA-h25m-26qc-wcjf — RSC HTTP request deserialization DoS
+- GHSA-ggv3-7p47-pfv8 — rewrites HTTP request smuggling
+- GHSA-3x4c-7xq6-9pq8 — next/image disk cache exhaustion
+- GHSA-q4gf-8mx6-v5v3 — Server Components DoS
+- GHSA-qx2v-qp2m-jg93 — postcss XSS in Stringify (transitive via next)
+
+These should be tracked for a future Next 16 migration ticket.
+
+**Build verification:**
+- `npm run build` — clean. Compiled successfully, 8/8 static pages generated, no type errors, no lint warnings.
+
+**Status:** Stage 7 COMPLETE. Site redesign DONE.
+
+---
+
+## Final Build Output
+
+```
+Route (app)                              Size     First Load JS
+┌ ○ /                                    2.46 kB         137 kB
+├ ○ /_not-found                          873 B          88.1 kB
+├ ○ /cuts                                1.13 kB         131 kB
+├ ○ /portraits                           1.88 kB         137 kB
+├ ○ /talent                              1.68 kB         137 kB
+└ ○ /the-poster                          2.02 kB         132 kB
++ First Load JS shared by all            87.3 kB
+```
+
+All 5 redesigned pages route and render. Ready to push to Netlify.

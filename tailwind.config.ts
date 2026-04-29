@@ -9,6 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        bg: "#0D0D0D",
+        surface: "#141414",
+        bone: "#E8E0D0",
+        gold: "#C9A84C",
+        muted: "#6B6560",
         primary: {
           50: "#fafafa",
           100: "#f5f5f5",
@@ -29,6 +34,8 @@ const config: Config = {
         },
       },
       fontFamily: {
+        display: ["var(--font-playfair)", "Georgia", "serif"],
+        body: ["var(--font-barlow)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       animation: {
