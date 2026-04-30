@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 
@@ -19,10 +20,15 @@ export function PosterWhatItIs() {
               The barber poster has always been the heartbeat of the shop. Every cut on the wall is a person, a style, a moment. We&apos;re bringing that tradition into the modern era. Every client who comes through Haircuts &amp; Headshots becomes part of the living archive. A portrait. A cut. A poster.
             </p>
           </div>
-          <div
-            className="img-placeholder aspect-[2/3] w-full"
-            data-label="Poster mockup"
-          />
+          <div className="relative aspect-[2/3] w-full overflow-hidden">
+            <Image
+              src="/images/hh/poster-mockup.jpg"
+              alt="Barber poster mockup"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
         </motion.div>
       </Container>
     </section>

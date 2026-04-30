@@ -245,3 +245,28 @@ Route (app)                              Size     First Load JS
 ```
 
 All 5 redesigned pages route and render. Ready to push to Netlify.
+---
+
+### 2026-04-29 — Stage 8: Asset Placement (Barber Poster + Deshann Portfolio)
+
+28 photos copied from `G:\My Drive\Barber poster\` to `/public/images/hh/` and 4 components refactored to render real images instead of placeholders.
+
+**Photos placed:**
+- 12 → PosterCollection grid (`poster-1.jpg` … `poster-12.jpg`)
+- 1 → PosterWhatItIs mockup (`poster-mockup.jpg`; the 120MB `barber poster.png` was substituted with a portrait JPG since no image-resize tooling is available)
+- 9 → PortraitGallery asymmetric grid (`gallery-1.jpg` … `gallery-9.jpg`)
+- 6 → WorkPreview horizontal-scroll strip (`work-1.jpg` … `work-6.jpg`)
+
+**Components refactored from `.img-placeholder` to `next/image`:**
+- PosterCollection.tsx — aspect-square wrapper + sepia-[0.4] retained; warm gap-px gutters via bg-bone/30 preserved
+- PosterWhatItIs.tsx — single tall aspect-[2/3] mockup slot
+- PortraitGallery.tsx — 9 slots, col-span + per-slot aspect ratios preserved on wrappers
+- WorkPreview.tsx — 6 slots, hover gold-ring + snap-x scroll preserved
+
+**Source-file selection:** alphabetical sort over the 118 clean candidates (after filtering 8 HEIC files, ~16 `(1)` duplicates, and the 120 MB PNG). Mapping documented in MISSING_ASSETS.md Stage 8 section.
+
+**Swap protocol:** to change any individual image, copy a replacement JPG into `/public/images/hh/` with the same target name. No code edit required.
+
+**Still missing:** talent cards (6 placeholders), portrait type cards (3), cuts hero + gallery (13). Components for those still render `.img-placeholder` divs and would need similar refactor + asset drop.
+
+**Status:** Stage 8 COMPLETE. Build verifying, commit + push next.

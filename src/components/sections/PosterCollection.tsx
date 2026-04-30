@@ -1,9 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 
-const slots = Array.from({ length: 12 }, (_, i) => i + 1);
+const slots = Array.from({ length: 12 }, (_, i) => ({
+  src: `/images/hh/poster-${i + 1}.jpg`,
+  alt: `Barber poster portrait ${i + 1}`,
+}));
 
 export function PosterCollection() {
   return (
@@ -20,12 +24,16 @@ export function PosterCollection() {
           </h2>
 
           <div className="mt-12 grid grid-cols-2 gap-px bg-bone/30 sm:grid-cols-3 md:grid-cols-4 lg:mt-16">
-            {slots.map((n) => (
-              <div
-                key={n}
-                className="img-placeholder aspect-square !min-h-0 sepia-[0.4]"
-                data-label={`Poster ${n}`}
-              />
+            {slots.map((s, i) => (
+              <div key={i} className="relative aspect-square overflow-hidden sepia-[0.4]">
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                />
+              </div>
             ))}
           </div>
 
