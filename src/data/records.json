@@ -1,0 +1,125 @@
+{
+  "_note": "SAMPLE STRUCTURE — A3 CONTENT GATE. Every entry below is fictional demo data illustrating the schema. Replace with the real 404 WRECKA STOW inventory before launch. No real-artist pricing is presented as live inventory. Fields: artist, title, format (LP/EP/7IN/12IN), condition (M/NM/VG+/VG/G), price (display string), cover (path in /public/images), featured (true = rendered in the signature crate).",
+  "records": [
+    {
+      "id": "ws-001",
+      "artist": "Westside Standard",
+      "title": "Blue Smoke Sessions",
+      "format": "LP",
+      "condition": "NM",
+      "price": "$34",
+      "cover": "/images/record-01.webp",
+      "featured": true
+    },
+    {
+      "id": "ws-002",
+      "artist": "The Fade Kings",
+      "title": "Clipper Music Vol. II",
+      "format": "LP",
+      "condition": "VG+",
+      "price": "$22",
+      "cover": "/images/record-02.webp",
+      "featured": true
+    },
+    {
+      "id": "ws-003",
+      "artist": "Almeda Grove",
+      "title": "Gold Hour",
+      "format": "12IN",
+      "condition": "M",
+      "price": "$28",
+      "cover": "/images/record-03.webp",
+      "featured": true
+    },
+    {
+      "id": "ws-004",
+      "artist": "Cass & The Interludes",
+      "title": "Night Chair",
+      "format": "LP",
+      "condition": "NM",
+      "price": "$30",
+      "cover": "/images/record-04.webp",
+      "featured": true
+    },
+    {
+      "id": "ws-005",
+      "artist": "Peach Signal",
+      "title": "Interstate Bloom",
+      "format": "EP",
+      "condition": "VG+",
+      "price": "$18",
+      "cover": "/images/record-05.webp",
+      "featured": false
+    },
+    {
+      "id": "ws-006",
+      "artist": "Ivory Deacon Trio",
+      "title": "Sunday Pressing",
+      "format": "LP",
+      "condition": "VG",
+      "price": "$16",
+      "cover": "/images/record-06.webp",
+      "featured": false
+    },
+    {
+      "id": "ws-007",
+      "artist": "Marta Vell",
+      "title": "Low Ceiling, High Fidelity",
+      "format": "LP",
+      "condition": "NM",
+      "price": "$26",
+      "cover": "/images/record-07.webp",
+      "featured": false
+    },
+    {
+      "id": "ws-008",
+      "artist": "The 404 Preservation Unit",
+      "title": "Field Recordings from the Shop",
+      "format": "7IN",
+      "condition": "M",
+      "price": "$12",
+      "cover": "/images/record-08.webp",
+      "featured": false
+    },
+    {
+      "id": "ws-009",
+      "artist": "Duplex Motion",
+      "title": "Tape Echo Testament",
+      "format": "12IN",
+      "condition": "VG+",
+      "price": "$20",
+      "cover": "/images/record-09.webp",
+      "featured": false
+    },
+    {
+      "id": "ws-010",
+      "artist": "Honey & Static",
+      "title": "Warm Grooves for Cold Rooms",
+      "format": "LP",
+      "condition": "NM",
+      "price": "$25",
+      "cover": "/images/record-10.webp",
+      "featured": false
+    },
+    {
+      "id": "ws-011",
+      "artist": "Brass Ledger",
+      "title": "The Counting House",
+      "format": "LP",
+      "condition": "VG",
+      "price": "$15",
+      "cover": "/images/record-11.webp",
+      "featured": false
+    },
+    {
+      "id": "ws-012",
+      "artist": "Sable Route",
+      "title": "Exit Through the Alley",
+      "format": "EP",
+      "condition": "VG+",
+      "price": "$17",
+      "cover": "/images/record-12.webp",
+      "featured": false
+    }
+  ]
+}

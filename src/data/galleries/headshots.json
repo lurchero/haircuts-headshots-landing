@@ -1,0 +1,13 @@
+{
+  "_note": "A4 gate — placeholder manifest, client-swappable. Strict 4:5 ratio is enforced by the Headshots page (portrait variant); keep w/h at 4:5.",
+  "items": [
+    { "src": "/images/headshots-01.webp", "alt": "Placeholder — studio headshot, clean backdrop", "caption": "Actor · studio series", "w": 1200, "h": 1500 },
+    { "src": "/images/headshots-02.webp", "alt": "Placeholder — professional headshot", "caption": "Founder · press kit", "w": 1200, "h": 1500 },
+    { "src": "/images/headshots-03.webp", "alt": "Placeholder — creative portrait", "caption": "Artist · album cycle", "w": 1200, "h": 1500 },
+    { "src": "/images/headshots-04.webp", "alt": "Placeholder — corporate headshot", "caption": "Executive · rebrand", "w": 1200, "h": 1500 },
+    { "src": "/images/headshots-05.webp", "alt": "Placeholder — model digital", "caption": "Model · digitals", "w": 1200, "h": 1500 },
+    { "src": "/images/headshots-06.webp", "alt": "Placeholder — musician portrait", "caption": "Musician · one-sheet", "w": 1200, "h": 1500 },
+    { "src": "/images/headshots-07.webp", "alt": "Placeholder — graduate headshot", "caption": "Graduate · first look", "w": 1200, "h": 1500 },
+    { "src": "/images/headshots-08.webp", "alt": "Placeholder — speaker headshot", "caption": "Speaker · keynote kit", "w": 1200, "h": 1500 }
+  ]
+}

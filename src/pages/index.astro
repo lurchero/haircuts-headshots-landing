@@ -1,0 +1,296 @@
+---
+// HOME — hero at --text-hero with light sweep (Signature 2),
+// pathways anti-grid, philosophy strip, booking close.
+import Base from '../layouts/Base.astro';
+import CTABand from '../components/CTABand.astro';
+
+const pathways = [
+  { href: '/haircuts/', label: 'Haircuts', note: 'Starting at $35', img: '/images/haircuts-01.webp', w: 1200, h: 1500, span: 3 },
+  { href: '/headshots/', label: 'Headshots', note: 'Starting at $75', img: '/images/headshots-01.webp', w: 1200, h: 1500, span: 3 },
+  { href: '/performances/', label: 'Performances', note: 'Live · in-store', img: '/images/performances-01.webp', w: 1600, h: 900, span: 4 },
+  { href: '/artwork/', label: 'Artwork', note: 'On the walls', img: '/images/artwork-01.webp', w: 1200, h: 1200, span: 2 },
+  { href: '/wrecka-stow/', label: '404 Wrecka Stow', note: 'Dig the crate', img: '/images/record-01.webp', w: 1000, h: 1000, span: 2 },
+  { href: '/events/', label: 'Event Photography', note: 'Rooms, documented', img: '/images/events-01.webp', w: 1600, h: 900, span: 4 },
+];
+---
+
+<Base
+  title="Ernie's in the Cut — Grooming & Gallery · Atlanta, GA"
+  description="Precision haircuts, professional headshots, live sound, vinyl, and art — one room on the Atlanta side. Cuts from $35, headshots from $75. Book the chair or the camera."
+  lift={true}
+>
+  <!-- ── HERO ─────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>Atlanta, GA · Grooming & Gallery</p>
+        <h1 class="display-hero" data-reveal style="--reveal-i: 1">
+          Ernie's<br />in the<br /><span class="hero-gold">Cut.</span>
+        </h1>
+        <p class="lede" data-reveal style="--reveal-i: 2">
+          A barbershop with a gallery's eye. Precision cuts, studio headshots,
+          live sound, vinyl, and art — one room, one standard.
+        </p>
+        <div class="hero-actions" data-reveal style="--reveal-i: 3">
+          <a class="btn-primary" href="/contact/#book-cut" data-magnetic>Book a Cut</a>
+          <a class="btn-primary" href="/contact/#book-headshot" data-magnetic>Book a Headshot</a>
+        </div>
+        <p class="hero-trust" data-reveal style="--reveal-i: 4">
+          CUTS FROM $35 · HEADSHOTS FROM $75 · TUE–FRI 9–7 · SAT 8–5
+        </p>
+      </div>
+
+      <div class="hero-media" data-reveal style="--reveal-i: 2">
+        <img
+          src="/images/hero.webp"
+          alt="Placeholder — the shop: chair, camera, and record wall"
+          width="1600"
+          height="1200"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <!-- Signature 2 — light sweep + dust (motion.js gates both) -->
+        <div class="sweep" data-sweep aria-hidden="true"></div>
+        <canvas class="dust" data-dust aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PATHWAYS · anti-grid ─────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>The Rooms</p>
+        <h2 class="display-xl" data-reveal style="--reveal-i: 1">Pick your door.</h2>
+      </div>
+      <div class="pathways">
+        {
+          pathways.map((p, i) => (
+            <a
+              class="pathway"
+              href={p.href}
+              data-reveal
+              style={`--reveal-i: ${i % 3}; --span: ${p.span}; --ar: ${p.w} / ${p.h}`}
+            >
+              <span class="pathway-media">
+                <img src={p.img} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" />
+              </span>
+              <span class="pathway-row">
+                <span class="pathway-label">{p.label}</span>
+                <span class="pathway-note">{p.note}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PHILOSOPHY STRIP ─────────────────── -->
+  <section class="section section--surface philosophy">
+    <div class="container">
+      <p class="eyebrow" data-reveal>House Philosophy</p>
+      <p class="philosophy-quote" data-reveal style="--reveal-i: 1">
+        A cut is a portrait you wear every day.
+        <span>We treat both like they're going on a wall.</span>
+      </p>
+    </div>
+  </section>
+
+  <CTABand />
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: center;
+  }
+
+  .hero-gold {
+    color: var(--color-accent);
+  }
+
+  .hero-copy .lede {
+    margin-top: 1.75rem;
+  }
+
+  .hero-copy .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero-trust {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--color-text-2);
+    margin-top: 2rem;
+  }
+
+  .hero-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    aspect-ratio: 4 / 3;
+    background: var(--color-bg-3);
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Signature 2 — slow diagonal gold drift, ~20s loop.
+     Reduced motion: static gold tint, no movement. */
+  .sweep {
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      color-mix(in srgb, var(--color-accent) 16%, transparent) 50%,
+      transparent 60%
+    );
+    animation: sweep 20s linear infinite;
+    mix-blend-mode: screen;
+  }
+
+  @keyframes sweep {
+    0% {
+      transform: translateX(-45%);
+    }
+    100% {
+      transform: translateX(45%);
+    }
+  }
+
+  html.reduce-motion .sweep {
+    animation: none;
+    transform: none;
+    background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  }
+
+  .dust {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Pathways anti-grid — mixed tile heights, hover drift */
+  .pathways {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  .pathway {
+    grid-column: span 2;
+    display: block;
+  }
+
+  .pathway-media {
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    aspect-ratio: var(--ar);
+    background: var(--color-bg-3);
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .pathway-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .pathway:hover .pathway-media img,
+  .pathway:focus-visible .pathway-media img {
+    transform: scale(1.04) translate(3px, -3px);
+  }
+
+  .pathway:hover .pathway-media,
+  .pathway:focus-visible .pathway-media {
+    border-color: var(--color-accent);
+  }
+
+  .pathway-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-top: 0.75rem;
+  }
+
+  .pathway-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .pathway-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+
+  /* Philosophy pull-quote — oversized Space Grotesk */
+  .philosophy .eyebrow {
+    margin-bottom: 2rem;
+  }
+
+  .philosophy-quote {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-2xl);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    max-width: 24ch;
+  }
+
+  .philosophy-quote span {
+    display: block;
+    margin-top: 1rem;
+    color: var(--color-text-2);
+    font-weight: 500;
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .pathways {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .pathway {
+      grid-column: span var(--span);
+    }
+  }
+</style>

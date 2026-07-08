@@ -1,0 +1,50 @@
+---
+// 404 WRECKA STOW — the shop's record crate. Signature 1 lives
+// in RecordCrate.astro. Ice accent temperature raised (sound
+// page, Pillar 4). Inventory: src/data/records.json (A3 gate —
+// sample data, swappable without touching components).
+import Base from '../layouts/Base.astro';
+import RecordCrate from '../components/RecordCrate.astro';
+import CTABand from '../components/CTABand.astro';
+---
+
+<Base
+  title="404 Wrecka Stow — Ernie's in the Cut · Atlanta, GA"
+  description="404 Wrecka Stow — the vinyl crate inside Ernie's in the Cut, Atlanta. Pressings rotate weekly. Come dig while you wait for the chair."
+  accent="ice"
+>
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow" data-reveal>The Shop Inside the Shop</p>
+      <h1 class="display-hero" data-reveal style="--reveal-i: 1">
+        404<br />Wrecka<br />Stow
+      </h1>
+      <p class="lede" data-reveal style="--reveal-i: 2">
+        A record crate with an area code. Pressings rotate weekly — dig while
+        you wait for the chair, leave with something warmer than a haircut.
+      </p>
+    </div>
+  </section>
+
+  <RecordCrate />
+
+  <CTABand
+    heading="Want first dig?"
+    sub="Ask about a pressing or get the drop list — the crate moves fast."
+  />
+</Base>
+
+<style>
+  .page-head {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .page-head .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-head .lede {
+    margin-top: 1.75rem;
+  }
+</style>

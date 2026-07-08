@@ -1,0 +1,13 @@
+{
+  "_note": "A4 gate — placeholder manifest, client-swappable. Wide 16:9 establishing shots alternate with 4:5 intimate frames.",
+  "items": [
+    { "src": "/images/performances-01.webp", "alt": "Placeholder — full stage, wide establishing shot", "caption": "Full set · wide", "w": 1600, "h": 900, "span": 4 },
+    { "src": "/images/performances-02.webp", "alt": "Placeholder — vocalist at the mic", "caption": "At the mic", "w": 1200, "h": 1500, "span": 2 },
+    { "src": "/images/performances-03.webp", "alt": "Placeholder — crowd from the stage", "caption": "The room · from stage", "w": 1600, "h": 900, "span": 4 },
+    { "src": "/images/performances-04.webp", "alt": "Placeholder — instrument detail under stage light", "caption": "Under the rig", "w": 1200, "h": 1500, "span": 2 },
+    { "src": "/images/performances-05.webp", "alt": "Placeholder — in-store session, wide", "caption": "In-store session", "w": 1600, "h": 900, "span": 4 },
+    { "src": "/images/performances-06.webp", "alt": "Placeholder — backstage candid", "caption": "Backstage · candid", "w": 1200, "h": 1500, "span": 2 },
+    { "src": "/images/performances-07.webp", "alt": "Placeholder — DJ set, booth wide", "caption": "Booth · late set", "w": 1600, "h": 900, "span": 4 },
+    { "src": "/images/performances-08.webp", "alt": "Placeholder — spoken word, single spotlight", "caption": "Spoken word · solo light", "w": 1200, "h": 1500, "span": 2 }
+  ]
+}
