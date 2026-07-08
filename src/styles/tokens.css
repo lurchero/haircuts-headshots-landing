@@ -1,0 +1,71 @@
+/* ============================================================
+   ERNIE'S IN THE CUT — DESIGN SYSTEM v2.1 (HEX-LOCKED)
+   Three-layer token architecture. Components reference the
+   SEMANTIC layer only — zero raw hex in component code.
+   Source: ERNIES_V2_1_BUILD_SPEC.md · Part 3
+   ============================================================ */
+
+:root {
+  /* ── CORE · COLOR ────────────────────────── */
+  --e-core-void:     #0A0B0D;   /* page background — near-black cool charcoal */
+  --e-core-surface:  #111318;   /* lifted sections */
+  --e-core-card:     #171A21;   /* elevated cards */
+  --e-core-border:   #262B35;   /* steel-charcoal hairlines */
+  --e-core-white:    #F2F3F5;   /* soft white */
+  --e-core-gray:     #A8AEB8;   /* cool light gray */
+  --e-core-muted:    #6A7078;   /* metadata gray — LARGE TEXT / LABELS ONLY */
+  --e-core-gold:     #C9A45C;   /* refined champagne gold — primary accent */
+  --e-core-gold-hi:  #E3C078;   /* gold hover / glow core */
+  --e-core-ice:      #8FC7E8;   /* icy blue — glow + detail ONLY, never buttons */
+  --e-core-ink:      #141009;   /* text on gold fills */
+
+  /* ── CORE · TYPE ─────────────────────────── */
+  --e-core-display:  'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --e-core-body:     'Instrument Sans', system-ui, sans-serif;
+  --e-core-mono:     'JetBrains Mono', 'Courier New', monospace;
+
+  /* ── CORE · MOTION ───────────────────────── */
+  --e-core-ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --e-core-ease-inout: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+/* ── SEMANTIC LAYER (components reference ONLY these) ── */
+:root {
+  --color-bg:         var(--e-core-void);
+  --color-bg-2:       var(--e-core-surface);
+  --color-bg-3:       var(--e-core-card);
+  --color-text:       var(--e-core-white);
+  --color-text-2:     var(--e-core-gray);
+  --color-text-3:     var(--e-core-muted);      /* ≥18px or 14px bold ONLY */
+  --color-accent:     var(--e-core-gold);
+  --color-accent-hi:  var(--e-core-gold-hi);
+  --color-accent-2:   var(--e-core-ice);        /* glow/detail only */
+  --color-border:     var(--e-core-border);
+  --color-on-accent:  var(--e-core-ink);
+
+  --font-display:     var(--e-core-display);
+  --font-body:        var(--e-core-body);
+  --font-mono:        var(--e-core-mono);
+
+  --ease-out:         var(--e-core-ease-out);
+  --ease-inout:       var(--e-core-ease-inout);
+
+  /* Fluid type — headlines LARGER than v1 per directive */
+  --text-xs:    clamp(0.7rem,  1vw,   0.78rem);
+  --text-sm:    clamp(0.82rem, 1.2vw, 0.9rem);
+  --text-base:  clamp(1rem,    1.4vw, 1.0625rem);
+  --text-lg:    clamp(1.2rem,  1.9vw, 1.4rem);
+  --text-xl:    clamp(1.5rem,  2.6vw, 2rem);
+  --text-2xl:   clamp(2rem,    4.2vw, 3.25rem);
+  --text-3xl:   clamp(2.75rem, 6.5vw, 5.5rem);
+  --text-hero:  clamp(3.25rem, 9vw,   7.5rem);
+
+  --section-pad: clamp(5rem, 12vw, 9.5rem);
+  --content-max: 1280px;
+  --prose-max:   62ch;
+  --gutter:      clamp(1rem, 2.2vw, 1.75rem);
+
+  --dur-fast: 140ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+}

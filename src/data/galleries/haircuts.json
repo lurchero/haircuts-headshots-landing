@@ -1,0 +1,13 @@
+{
+  "_note": "A4 gate — placeholder manifest, client-swappable. Replace src/alt/caption per real photography; w/h must match the real file. span = desktop columns of 6 (anti-grid rhythm lives here, not in markup).",
+  "items": [
+    { "src": "/images/haircuts-01.webp", "alt": "Placeholder — finished cut, chair one", "caption": "Signature cut · chair one", "w": 1200, "h": 1500, "span": 3 },
+    { "src": "/images/haircuts-02.webp", "alt": "Placeholder — skin fade detail", "caption": "Skin fade · detail", "w": 1200, "h": 1500, "span": 3 },
+    { "src": "/images/haircuts-03.webp", "alt": "Placeholder — line work close-up", "caption": "Line work · close", "w": 1200, "h": 1200, "span": 2 },
+    { "src": "/images/haircuts-04.webp", "alt": "Placeholder — beard sculpt", "caption": "Beard sculpt", "w": 1200, "h": 1500, "span": 2 },
+    { "src": "/images/haircuts-05.webp", "alt": "Placeholder — taper, styled and finished", "caption": "Taper · finished", "w": 1200, "h": 1500, "span": 2 },
+    { "src": "/images/haircuts-06.webp", "alt": "Placeholder — shop atmosphere, tools", "caption": "The bench · tools", "w": 1200, "h": 1200, "span": 4 },
+    { "src": "/images/haircuts-07.webp", "alt": "Placeholder — client in the chair", "caption": "In the chair", "w": 1200, "h": 1500, "span": 2 },
+    { "src": "/images/haircuts-08.webp", "alt": "Placeholder — curly crop, natural texture", "caption": "Natural texture", "w": 1200, "h": 1500, "span": 3 }
+  ]
+}

@@ -1,0 +1,152 @@
+---
+// Unified editorial gallery — ONE component, five pages
+// (Haircuts, Headshots, Performances, Artwork, Events).
+// Layout is data-driven: each manifest item carries its crop
+// (w/h → aspect-ratio) and column span, so anti-grid rhythm
+// lives in JSON, not in per-page markup.
+// Captions render on hover AND focus — never hover-only; on
+// touch (no hover) they are always visible.
+interface Item {
+  src: string;
+  alt: string;
+  caption: string;
+  w: number;
+  h: number;
+  span?: number; // columns of 6 on desktop
+}
+
+interface Props {
+  items: Item[];
+  variant?: 'editorial' | 'portrait' | 'artwork';
+  label?: string;
+}
+
+const { items, variant = 'editorial', label = 'Gallery' } = Astro.props;
+---
+
+<div class={`gallery gallery--${variant}`} role="list" aria-label={label}>
+  {
+    items.map((item, i) => (
+      <figure
+        class="g-item"
+        role="listitem"
+        tabindex="0"
+        data-reveal
+        style={`--reveal-i: ${i % 4}; --span: ${item.span ?? 2}; --ar: ${item.w} / ${item.h}`}
+      >
+        <div class="g-media">
+          <img
+            src={item.src}
+            alt={item.alt}
+            width={item.w}
+            height={item.h}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="g-cap">{item.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  .g-item {
+    position: relative;
+    grid-column: span 2;
+  }
+
+  .g-media {
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    aspect-ratio: var(--ar);
+    background: var(--color-bg-3);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  /* FM08 — explicit dimensions + enforced aspect-ratio */
+  .g-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  /* Gallery hover zoom + drift (Pillar 2) */
+  .g-item:hover .g-media img,
+  .g-item:focus-visible .g-media img,
+  .g-item:focus-within .g-media img {
+    transform: scale(1.04) translate(3px, -3px);
+  }
+
+  /* Ice rim-light detail on sound pages only (Pillar 4) */
+  html[data-accent='ice'] .g-item:hover .g-media,
+  html[data-accent='ice'] .g-item:focus-visible .g-media {
+    box-shadow: 0 0 28px -10px color-mix(in srgb, var(--color-accent-2) 55%, transparent);
+  }
+
+  .g-cap {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+    padding-top: 0.65rem;
+  }
+
+  /* Hover/focus-revealed captions on pointer devices;
+     always visible where hover doesn't exist. */
+  @media (hover: hover) and (pointer: fine) {
+    .g-cap {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--dur-base) var(--ease-out),
+                  transform var(--dur-base) var(--ease-out);
+    }
+
+    .g-item:hover .g-cap,
+    .g-item:focus-visible .g-cap,
+    .g-item:focus-within .g-cap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Reduced motion: captions always visible, no zoom */
+  html.reduce-motion .g-cap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  @media (min-width: 820px) {
+    .gallery {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .g-item {
+      grid-column: span var(--span);
+    }
+
+    /* Portrait variant — strict uniform 4:5 rhythm */
+    .gallery--portrait .g-item {
+      grid-column: span 2;
+    }
+
+    /* Artwork variant — largest whitespace, quiet pairs */
+    .gallery--artwork {
+      gap: calc(var(--gutter) * 2.25);
+    }
+
+    .gallery--artwork .g-item {
+      grid-column: span 3;
+    }
+  }
+</style>

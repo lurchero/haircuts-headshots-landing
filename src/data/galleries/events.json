@@ -1,0 +1,11 @@
+{
+  "_note": "A4 gate — placeholder manifest, client-swappable. Editorial rows alternate wide 16:9 establishing frames with 4:5 intimate details.",
+  "items": [
+    { "src": "/images/events-01.webp", "alt": "Placeholder — event room, wide establishing", "caption": "The room · wide", "w": 1600, "h": 900, "span": 6 },
+    { "src": "/images/events-02.webp", "alt": "Placeholder — guests, intimate detail", "caption": "Guests · detail", "w": 1200, "h": 1500, "span": 3 },
+    { "src": "/images/events-04.webp", "alt": "Placeholder — toast moment, candid", "caption": "The toast", "w": 1200, "h": 1500, "span": 3 },
+    { "src": "/images/events-03.webp", "alt": "Placeholder — venue at golden hour, wide", "caption": "Venue · golden hour", "w": 1600, "h": 900, "span": 6 },
+    { "src": "/images/events-06.webp", "alt": "Placeholder — hands and details table", "caption": "Details table", "w": 1200, "h": 1500, "span": 3 },
+    { "src": "/images/events-05.webp", "alt": "Placeholder — dance floor, wide long exposure", "caption": "Floor · last hour", "w": 1600, "h": 900, "span": 6 }
+  ]
+}

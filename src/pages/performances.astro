@@ -1,0 +1,123 @@
+---
+// PERFORMANCES — cinematic pacing (widest padding on site),
+// ice accent allowed as rim-light detail (Pillar 4: sound page).
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import CTABand from '../components/CTABand.astro';
+import gallery from '../data/galleries/performances.json';
+
+const formats = [
+  {
+    title: 'Full Set Coverage',
+    desc: 'The whole arc — soundcheck to encore, wide rooms and close hands.',
+  },
+  {
+    title: 'In-Store Sessions',
+    desc: 'Live sets shot inside the shop, between the chairs and the crates.',
+  },
+  {
+    title: 'Portrait at the Venue',
+    desc: 'One artist, one room, twenty minutes before doors. The quiet frame.',
+  },
+];
+---
+
+<Base
+  title="Performances — Ernie's in the Cut · Atlanta, GA"
+  description="Live performance photography out of Atlanta — full sets, in-store sessions, and venue portraits. Shot where the sound lives."
+  accent="ice"
+>
+  <section class="perf-section page-head">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Live Sound</p>
+      <h1 class="display-hero" data-reveal style="--reveal-i: 1">Performances</h1>
+      <p class="lede" data-reveal style="--reveal-i: 2">
+        Stages, back rooms, and the shop floor after hours — performance
+        photography shot from inside the sound, not the barricade.
+      </p>
+    </div>
+  </section>
+
+  <section class="perf-section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Formats</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">How we shoot it</h2>
+      </div>
+      <ul role="list" class="format-grid">
+        {
+          formats.map((f, i) => (
+            <li class="format-card" data-reveal style={`--reveal-i: ${i}`}>
+              <h3>{f.title}</h3>
+              <p>{f.desc}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="perf-section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Selected Frames</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">From the floor</h2>
+      </div>
+      <Gallery items={gallery.items} label="Performance photography" />
+    </div>
+  </section>
+
+  <CTABand
+    heading="Playing a room soon?"
+    sub="Tell us the date and the venue — we'll bring the second camera."
+  />
+</Base>
+
+<style>
+  /* Cinematic pacing — widest section padding on the site */
+  .perf-section {
+    padding-block: calc(var(--section-pad) * 1.25);
+  }
+
+  .page-head {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-head .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-head .lede {
+    margin-top: 1.75rem;
+  }
+
+  /* Quiet cards */
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--gutter);
+  }
+
+  .format-card {
+    background: var(--color-bg-3);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 1.75rem 1.5rem;
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  /* Ice rim-light detail — sound pages only */
+  .format-card:hover {
+    box-shadow: 0 0 24px -12px color-mix(in srgb, var(--color-accent-2) 45%, transparent);
+  }
+
+  .format-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.75rem;
+  }
+
+  .format-card p {
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+  }
+</style>

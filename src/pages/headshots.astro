@@ -1,0 +1,192 @@
+---
+// HEADSHOTS — "who this is for" card grid with gold keylines,
+// numbered process (a true sequence — mono numerals justified),
+// strict 4:5 portrait grid, booking close. $75 starting price
+// is source-truth (A5).
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import CTABand from '../components/CTABand.astro';
+import gallery from '../data/galleries/headshots.json';
+
+const audiences = [
+  {
+    title: 'Creatives',
+    desc: 'Artists, DJs, musicians, photographers — press kits and album cycles that look like the work sounds.',
+  },
+  {
+    title: 'Models & Actors',
+    desc: 'Digitals and headshots that hold up in a casting stack, shot clean against a true backdrop.',
+  },
+  {
+    title: 'Professionals',
+    desc: 'Founders, executives, and teams that need one frame that carries the whole profile.',
+  },
+  {
+    title: 'Big-Moment People',
+    desc: 'Interviews, launches, campaigns, graduations — anyone about to be seen and wanting to be ready.',
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Consult',
+    desc: 'What the photo is for decides how we shoot it. Five minutes on use, wardrobe, and crop.',
+  },
+  {
+    n: '02',
+    title: 'The Cut',
+    desc: 'Optional but recommended — the chair sits ten feet from the backdrop for a reason.',
+  },
+  {
+    n: '03',
+    title: 'The Session',
+    desc: 'Studio light, clean backdrop, direction the whole way. Nobody stiffens up on our watch.',
+  },
+  {
+    n: '04',
+    title: 'Selects & Retouch',
+    desc: 'Same-day selects together at the monitor. Retouched finals delivered ready to post or print.',
+  },
+];
+---
+
+<Base
+  title="Headshots — Ernie's in the Cut · Atlanta, GA"
+  description="Professional headshots in Atlanta starting at $75 — creatives, actors, founders. Studio light, same-day selects, retouched finals. Book a headshot."
+  lift={true}
+>
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow" data-reveal>The Camera</p>
+      <h1 class="display-hero" data-reveal style="--reveal-i: 1">Headshots</h1>
+      <p class="lede" data-reveal style="--reveal-i: 2">
+        Studio-grade portraits without the studio ceremony. Walk in, get
+        directed, walk out with frames that work.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Who This Is For</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">Built for being seen</h2>
+      </div>
+      <ul role="list" class="audience-grid">
+        {
+          audiences.map((a, i) => (
+            <li class="audience-card" data-reveal style={`--reveal-i: ${i}`}>
+              <h3>{a.title}</h3>
+              <p>{a.desc}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Process</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">Four steps, one hour</h2>
+      </div>
+      <ol role="list" class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="step" data-reveal style={`--reveal-i: ${i}`}>
+              <p class="step-n" aria-hidden="true">
+                {s.n}
+              </p>
+              <h3>{s.title}</h3>
+              <p class="step-desc">{s.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Portraits</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">Recent sessions</h2>
+      </div>
+      <Gallery items={gallery.items} variant="portrait" label="Headshot portfolio" />
+    </div>
+  </section>
+
+  <CTABand
+    heading="Get in front of the lens."
+    sub="Sessions from $75 — same-day selects, retouched finals."
+  />
+</Base>
+
+<style>
+  .page-head {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .page-head .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-head .lede {
+    margin-top: 1.75rem;
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--gutter);
+  }
+
+  /* Gold keyline top-border cards on bg-3 */
+  .audience-card {
+    background: var(--color-bg-3);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    border-radius: 4px;
+    padding: 1.75rem 1.5rem;
+  }
+
+  .audience-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.75rem;
+  }
+
+  .audience-card p {
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    counter-reset: step;
+  }
+
+  /* Large mono numerals — booking is a true sequence */
+  .step-n {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: var(--text-2xl);
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+  }
+</style>

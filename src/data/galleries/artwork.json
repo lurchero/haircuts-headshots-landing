@@ -1,0 +1,11 @@
+{
+  "_note": "A4 gate — placeholder manifest, client-swappable. Object studies at 1:1 detail crops; the Artwork page runs the quiet artwork variant.",
+  "items": [
+    { "src": "/images/artwork-01.webp", "alt": "Placeholder — canvas study, detail crop", "caption": "Study 01 · canvas", "w": 1200, "h": 1200 },
+    { "src": "/images/artwork-02.webp", "alt": "Placeholder — sculpture object study", "caption": "Study 02 · object", "w": 1200, "h": 1200 },
+    { "src": "/images/artwork-03.webp", "alt": "Placeholder — print texture detail", "caption": "Study 03 · print", "w": 1200, "h": 1200 },
+    { "src": "/images/artwork-04.webp", "alt": "Placeholder — mixed media detail crop", "caption": "Study 04 · mixed media", "w": 1200, "h": 1200 },
+    { "src": "/images/artwork-05.webp", "alt": "Placeholder — framed work on the shop wall", "caption": "Study 05 · on the wall", "w": 1200, "h": 1200 },
+    { "src": "/images/artwork-06.webp", "alt": "Placeholder — work in progress, studio table", "caption": "Study 06 · in progress", "w": 1200, "h": 1200 }
+  ]
+}

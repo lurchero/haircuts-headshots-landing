@@ -1,0 +1,364 @@
+---
+// CONTACT — booking elevated to two gold panels above the fold.
+// A1 gate: booking destination (Booksy/Square/Squire/phone) not
+// yet provided, so BOTH sitewide booking CTAs land on these
+// panels and the panels feed the request form below. Swap each
+// panel's href for the real booking link when the client
+// provides one — nothing else changes. Never a fake booking flow.
+// Form: Netlify Forms static pattern — detected at build time;
+// motion.js enhances the submit with a urlencoded POST including
+// form-name (JSON fetch would silently lose leads).
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Contact & Booking — Ernie's in the Cut · Atlanta, GA"
+  description="Book a cut or a headshot at Ernie's in the Cut, Atlanta. Cuts from $35, headshots from $75 — Tue–Fri 9–7, Sat 8–5. Send a booking request."
+>
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Contact & Booking</p>
+      <h1 class="display-hero" data-reveal style="--reveal-i: 1">Lock it in.</h1>
+    </div>
+  </section>
+
+  <!-- ── Booking panels — above the fold ──── -->
+  <section class="section panels-section">
+    <div class="container panels">
+      <a
+        class="book-panel"
+        id="book-cut"
+        href="#booking-form"
+        data-service="Haircut"
+        data-reveal
+      >
+        <p class="panel-eyebrow">The Chair</p>
+        <h2 class="panel-title">Book a Cut</h2>
+        <p class="panel-desc">Signature cuts starting at $35. Tue–Fri 9–7, Sat 8–5.</p>
+        <p class="panel-action">Start a request ↓</p>
+      </a>
+
+      <a
+        class="book-panel"
+        id="book-headshot"
+        href="#booking-form"
+        data-service="Headshot"
+        data-reveal
+        style="--reveal-i: 1"
+      >
+        <p class="panel-eyebrow">The Camera</p>
+        <h2 class="panel-title">Book a Headshot</h2>
+        <p class="panel-desc">Sessions starting at $75. Same-day selects, retouched finals.</p>
+        <p class="panel-action">Start a request ↓</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Request form ─────────────────────── -->
+  <section class="section section--surface" id="booking-form">
+    <div class="container form-grid">
+      <div class="form-intro">
+        <p class="eyebrow" data-reveal>The Form</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">Tell us what you need</h2>
+        <p class="form-note" data-reveal style="--reveal-i: 2">
+          Requests get a reply within one business day. For vinyl and artwork
+          inquiries, use the same form — just say so.
+        </p>
+        <ul role="list" class="contact-meta" data-reveal style="--reveal-i: 3">
+          <li>TUE–FRI · 9AM–7PM</li>
+          <li>SAT · 8AM–5PM</li>
+          <li>ATLANTA, GA</li>
+          <!-- CLIENT: phone -->
+          <!-- CLIENT: email -->
+        </ul>
+      </div>
+
+      <div class="form-wrap" data-reveal style="--reveal-i: 1">
+        <form
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          data-contact-form
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp-field" aria-hidden="true">
+            <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="service">What are you booking?</label>
+            <select id="service" name="service" required>
+              <option value="Haircut">Haircut</option>
+              <option value="Headshot">Headshot</option>
+              <option value="Cut + Headshot">Cut + Headshot</option>
+              <option value="Event Photography">Event Photography</option>
+              <option value="Vinyl / Wrecka Stow">Vinyl / Wrecka Stow</option>
+              <option value="Artwork">Artwork</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Details</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              placeholder="Dates, times, what the photo's for, which pressing — whatever helps."
+            ></textarea>
+          </div>
+
+          <button class="btn-primary" type="submit">Send it</button>
+        </form>
+
+        <p class="form-status form-status--ok" data-form-success hidden tabindex="-1">
+          Got it. We'll be back within one business day — check your inbox.
+        </p>
+        <p class="form-status form-status--err" data-form-error hidden tabindex="-1">
+          That didn't go through. Try again in a minute, or reach us during
+          shop hours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Map block — dark, never default-blue ── -->
+  <section class="map-section" aria-label="Location">
+    <!-- CLIENT: replace static placeholder with a dark-styled map
+         embed or static dark map image once the street address is
+         provided (A2 gate). Never a default Google-blue embed. -->
+    <img
+      src="/images/contact-map.webp"
+      alt="Placeholder — dark-styled map of the shop's Atlanta location"
+      width="1600"
+      height="900"
+      loading="lazy"
+      decoding="async"
+    />
+    <p class="map-tag">ATLANTA, GA — EXACT ADDRESS WITH YOUR CONFIRMATION</p>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+
+  .page-head .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .panels-section {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .panels {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  /* Two large gold panels — the booking moment */
+  .book-panel {
+    display: block;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border: 1px solid var(--color-accent-hi);
+    border-radius: 4px;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    transition: transform var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out),
+                background var(--dur-base) var(--ease-out);
+  }
+
+  .book-panel:hover,
+  .book-panel:focus-visible {
+    background: var(--color-accent-hi);
+    transform: translateY(-3px);
+    box-shadow: 0 0 34px -8px rgba(201, 164, 92, 0.5),
+                0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .panel-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .panel-title {
+    font-size: var(--text-2xl);
+  }
+
+  .panel-desc {
+    margin-top: 0.9rem;
+    font-weight: 500;
+    max-width: 40ch;
+  }
+
+  .panel-action {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 1.75rem;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .form-note {
+    color: var(--color-text-2);
+    margin-top: 1.25rem;
+    max-width: 40ch;
+  }
+
+  .form-intro .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .contact-meta {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    color: var(--color-text-2);
+  }
+
+  form {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  /* Honeypot — visually removed, present for bots */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* Visible labels — always */
+  .field label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    background: var(--color-bg-3);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    color: var(--color-text);
+    font-size: var(--text-base);
+    width: 100%;
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  /* Inline validation — native + visible cue after interaction */
+  .field input:user-invalid,
+  .field select:user-invalid,
+  .field textarea:user-invalid {
+    border-color: color-mix(in srgb, var(--color-accent) 65%, var(--color-text));
+  }
+
+  .form-status {
+    margin-top: 1.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    padding: 1.1rem 1.25rem;
+    font-size: var(--text-sm);
+  }
+
+  .form-status--ok {
+    border-color: var(--color-accent);
+    color: var(--color-accent-hi);
+  }
+
+  .form-status--err {
+    color: var(--color-text);
+  }
+
+  .map-section {
+    position: relative;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .map-section img {
+    width: 100%;
+    height: clamp(260px, 40vw, 460px);
+    object-fit: cover;
+    filter: saturate(0.4) brightness(0.85);
+  }
+
+  .map-tag {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1rem, 4vw, 2.5rem);
+    transform: translateX(-50%);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    color: var(--color-text-2);
+  }
+
+  @media (min-width: 860px) {
+    .panels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: start;
+    }
+  }
+</style>

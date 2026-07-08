@@ -1,0 +1,61 @@
+---
+// Base shell — head, skip link, Header, Footer.
+// `accent="ice"` raises the ice detail temperature (Performances,
+// WRECKA STOW — the sound pages). `lift` enables the scroll-linked
+// bg → surface lift on long pages (Pillar 4, restrained).
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  accent?: 'gold' | 'ice';
+  lift?: boolean;
+}
+
+const { title, description, accent = 'gold', lift = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-accent={accent} data-lift={lift ? 'true' : null}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0A0B0D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts — previews only; Fontsource self-hosting lands
+         before production deploy (spec Part 3.4 / Stage 3). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Motion gates before first paint: .js enables reveal hiding,
+         .reduce-motion kills the canvas/magnetic/crate layers (FM07). -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduce-motion');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script src="../scripts/motion.js"></script>
+  </body>
+</html>

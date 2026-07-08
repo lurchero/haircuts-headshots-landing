@@ -1,0 +1,151 @@
+---
+// HAIRCUTS — bordered service rows with mono pricing, editorial
+// masonry portfolio, booking close. $35 starting price is
+// source-truth (A5); no other prices are fabricated.
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import CTABand from '../components/CTABand.astro';
+import gallery from '../data/galleries/haircuts.json';
+
+const services = [
+  {
+    name: 'Signature Cut',
+    desc: 'Consult, cut, styled and finished. The house standard — no chair leaves unfinished.',
+    price: 'Starting at $35',
+  },
+  {
+    name: 'Cut + Beard Work',
+    desc: 'Full cut with beard sculpt and line work, blended as one look.',
+    price: 'Priced in consult',
+  },
+  {
+    name: 'Camera-Ready Prep',
+    desc: 'The pre-session cut — timed against your headshot slot so the fade lands on the day.',
+    price: 'Bundled with sessions',
+  },
+  {
+    name: 'Event & House Calls',
+    desc: 'Weddings, shoots, and productions. The chair travels when the work calls for it.',
+    price: 'By request',
+  },
+];
+---
+
+<Base
+  title="Haircuts — Ernie's in the Cut · Atlanta, GA"
+  description="Precision haircuts in Atlanta — signature cuts starting at $35, beard work, and camera-ready prep. Tue–Fri 9–7, Sat 8–5. Book a cut."
+  lift={true}
+>
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow" data-reveal>The Chair</p>
+      <h1 class="display-hero" data-reveal style="--reveal-i: 1">Haircuts</h1>
+      <p class="lede" data-reveal style="--reveal-i: 2">
+        Precision work, unhurried. Every cut gets a consult, a finish, and a
+        second look before you're out of the chair.
+      </p>
+    </div>
+  </section>
+
+  <section class="section services">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Services</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">What the chair does</h2>
+      </div>
+      <ul role="list" class="service-rows">
+        {
+          services.map((s, i) => (
+            <li class="service-row" data-reveal style={`--reveal-i: ${i}`}>
+              <div>
+                <h3 class="service-name">{s.name}</h3>
+                <p class="service-desc">{s.desc}</p>
+              </div>
+              <p class="service-price">{s.price}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Portfolio</p>
+        <h2 class="display-lg" data-reveal style="--reveal-i: 1">Recent work</h2>
+      </div>
+      <Gallery items={gallery.items} label="Haircut portfolio" />
+    </div>
+  </section>
+
+  <CTABand
+    heading="The chair is open."
+    sub="Signature cuts from $35 — Tue–Fri 9–7, Sat 8–5."
+  />
+</Base>
+
+<style>
+  .page-head {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .page-head .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-head .lede {
+    margin-top: 1.75rem;
+  }
+
+  .service-rows {
+    display: grid;
+  }
+
+  .service-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--color-border);
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .service-row:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .service-row:hover {
+    border-top-color: var(--color-accent);
+  }
+
+  .service-name {
+    font-size: var(--text-xl);
+  }
+
+  .service-desc {
+    color: var(--color-text-2);
+    margin-top: 0.5rem;
+    max-width: 52ch;
+  }
+
+  .service-price {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 760px) {
+    .service-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2rem;
+    }
+  }
+</style>

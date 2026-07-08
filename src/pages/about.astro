@@ -1,0 +1,141 @@
+---
+// ABOUT — Ernie portrait retained in placement; philosophy
+// statements as large Space Grotesk lines. The page's quiet
+// typographic moment. Bio line carried from the approved v1
+// talent copy.
+import Base from '../layouts/Base.astro';
+import CTABand from '../components/CTABand.astro';
+
+const statements = [
+  'One great cut at a time.',
+  'The chair and the camera share a standard.',
+  'Warmth lives in the work, not the wallpaper.',
+];
+---
+
+<Base
+  title="About — Ernie's in the Cut · Atlanta, GA"
+  description="Ernie's in the Cut — founded by master barber Ernest. A barbershop with a gallery's eye in Atlanta: cuts, headshots, sound, and art under one roof."
+>
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow" data-reveal>The House</p>
+      <h1 class="display-hero" data-reveal style="--reveal-i: 1">About</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <figure class="about-portrait" data-reveal>
+        <img
+          src="/images/about-ernie.webp"
+          alt="Placeholder — portrait of Ernest, master barber and founder"
+          width="1200"
+          height="1500"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="about-cap">Ernest · Founder, Master Barber</figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <p class="lede" data-reveal style="--reveal-i: 1">
+          Ernest built his clientele the old-fashioned way — one great cut at
+          a time. Ernie's in the Cut is that standard given a room: a
+          barbershop where the walls carry art, the crate carries vinyl, and
+          the camera sits ten feet from the chair.
+        </p>
+        <p class="about-body" data-reveal style="--reveal-i: 2">
+          Come for the fade, stay for the record, leave with the headshot.
+          Everything in the room is here on purpose, and everything is at
+          your service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <p class="eyebrow" data-reveal>What We Hold To</p>
+      <ul role="list" class="statements">
+        {
+          statements.map((s, i) => (
+            <li class="statement" data-reveal style={`--reveal-i: ${i}`}>
+              {s}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTABand />
+</Base>
+
+<style>
+  .page-head {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .page-head .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: start;
+  }
+
+  .about-portrait img {
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    background: var(--color-bg-3);
+  }
+
+  .about-cap {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-2);
+    padding-top: 0.75rem;
+  }
+
+  .about-body {
+    color: var(--color-text-2);
+    margin-top: 1.5rem;
+  }
+
+  /* Philosophy statements — generous leading, quiet moment */
+  .statements {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.25rem);
+    margin-top: 2.5rem;
+  }
+
+  .statement {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-2xl);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    max-width: 22ch;
+  }
+
+  .statement:nth-child(2) {
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 860px) {
+    .about-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+</style>

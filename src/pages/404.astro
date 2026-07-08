@@ -1,0 +1,47 @@
+---
+// Standard not-found page — minimal, one joke earned by the
+// crate's name, straight back to the site.
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page Not Found — Ernie's in the Cut"
+  description="That page isn't in the stacks. Head back to Ernie's in the Cut."
+>
+  <section class="nf">
+    <div class="container">
+      <p class="eyebrow">404 — Not Found</p>
+      <h1 class="display-xl">This one's not in the stacks.</h1>
+      <p class="nf-line">
+        The page you're after isn't here — but the crate that shares its name is.
+      </p>
+      <div class="nf-actions">
+        <a class="btn-primary" href="/">Back Home</a>
+        <a class="btn-ghost" href="/wrecka-stow/">Visit 404 Wrecka Stow</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: calc(var(--section-pad) * 1.4);
+  }
+
+  .nf .eyebrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .nf-line {
+    color: var(--color-text-2);
+    margin-top: 1.5rem;
+    max-width: 44ch;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+  }
+</style>
